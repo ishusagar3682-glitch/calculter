@@ -1,29 +1,27 @@
-from flask import Flask, render_template, request
+import streamlit as st
 
-app = Flask(__name__)
+st.title("Simple Calculator")
 
-@app.route("/", methods=["GET", "POST"])
-def calculator():
-    result = None
+num1 = st.number_input("Enter first number", value=0.0)
+num2 = st.number_input("Enter second number", value=0.0)
 
-    if request.method == "POST":
-        num1 = float(request.form["num1"])
-        num2 = float(request.form["num2"])
-        choice = request.form["choice"]
+operation = st.selectbox(
+    "Choose operation",
+    ("Add", "Subtract", "Multiply", "Divide")
+)
 
-        if choice == "add":
-            result = num1 + num2
-        elif choice == "sub":
-            result = num1 - num2
-        elif choice == "mul":
-            result = num1 * num2
-        elif choice == "div":
-            if num2 != 0:
-                result = num1 / num2
-            else:
-                result = "Division by zero not allowed"
+if st.button("Calculate"):
+    if operation == "Add":
+        st.success(f"Result: {num1 + num2}")
 
-    return render_template("index.html", result=result)
+    elif operation == "Subtract":
+        st.success(f"Result: {num1 - num2}")
 
-if __name__ == "__main__":
-    app.run(debug=True)
+    elif operation == "Multiply":
+        st.success(f"Result: {num1 * num2}")
+
+    elif operation == "Divide":
+        if num2 != 0:
+            st.success(f"Result: {num1 / num2}")
+        else:
+            st.error("Division by zero not allowed")
